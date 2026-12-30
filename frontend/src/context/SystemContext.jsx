@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { emberApi, extractApiError } from "../api/client";
+import { fetchBrowserWeather } from "../api/weatherClient";
 
 const SystemContext = createContext(null);
 
@@ -172,11 +173,18 @@ export function SystemProvider({ children }) {
   const refreshWeather = useCallback(async (cityOverride) => {
     setWeatherLoading(true);
     try {
-      const data = await emberApi.getWeather(cityOverride);
+      // Fetch directly from the user's browser first to avoid Render shared-IP 429 limits.
+      const data = await fetchBrowserWeather(cityOverride);
       setWeather(data);
       return data;
     } catch {
-      return null;
+      try {
+        const fallback = await emberApi.getWeather(cityOverride);
+        setWeather(fallback);
+        return fallback;
+      } catch {
+        return null;
+      }
     } finally {
       setWeatherLoading(false);
     }
