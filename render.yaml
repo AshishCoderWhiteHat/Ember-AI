@@ -1,0 +1,24 @@
+# Render Blueprint for EMBER Backend (Free Tier Compatible — DO NOT put real secrets here).
+services:
+  - type: web
+    name: ember-backend
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: CORS_ORIGINS
+        sync: false # Set to your Vercel frontend URL, e.g. https://ember-study.vercel.app
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: ALLOW_CLOUD_DOCUMENTS
+        value: "true" # Required on cloud hosts without local Ollama so RAG can use Gemini embeddings & cloud chat
+      - key: DEFAULT_WEATHER_CITY
+        value: New Delhi

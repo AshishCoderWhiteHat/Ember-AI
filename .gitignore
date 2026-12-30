@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+.pytest_cache/
+*.egg-info/
+
+# Environment & Secrets
+.env
+*.env.local
+backend/.env
+frontend/.env
+
+# Local Storage & Private Documents
+storage/*
+!storage/.gitkeep
+*.db
+*.sqlite
+*.sqlite3
+*.pdf
+chroma_db/
+
+# Node / Frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
